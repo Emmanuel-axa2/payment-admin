@@ -1,0 +1,29 @@
+# Maven
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+nohup.out
+/tmp/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Spring Boot local config (keep application.properties but ignore secrets overrides)
+**/application-local.properties
+**/application-secret.properties
+
+# Environment files
+.env
+.env.*
