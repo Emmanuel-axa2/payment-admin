@@ -24,6 +24,7 @@ frontend/.env
 **/application-local.properties
 **/application-secret.properties
 
-# Environment files
+# Environment files (keep .env.example as a template)
 .env
-.env.*
+.env.local
+.env.production

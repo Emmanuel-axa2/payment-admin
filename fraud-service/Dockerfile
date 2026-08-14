@@ -1,12 +1,12 @@
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:26-jdk AS build
 WORKDIR /app
-COPY pom.xml .
-COPY src ./src
 COPY .mvn .mvn
-COPY mvnw .
-RUN chmod +x mvnw && ./mvnw clean package -DskipTests
+COPY mvnw pom.xml ./
+RUN chmod +x mvnw && ./mvnw dependency:go-offline -q
+COPY src ./src
+RUN ./mvnw clean package -DskipTests -q
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:26-jre
 WORKDIR /app
-COPY --from=build /app/target/fraud-service-0.0.1-SNAPSHOT.jar app.jar
+COPY --from=build /app/target/*.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]
